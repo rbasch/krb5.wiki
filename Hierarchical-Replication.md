@@ -1,7 +1,7 @@
 Three patches are involved:
-: https://github.com/rbasch/krb5/commit/33bb7a9cb79b31f227bbd863ddc4aec639285a03
-: https://github.com/rbasch/krb5/commit/22bbe9461e354399c8e1e8924be7596ad0520eaa
-: https://github.com/rbasch/krb5/commit/e976d70e2a682f8ba081cc8f6aaf5d6ed9123bb1
+- https://github.com/rbasch/krb5/commit/33bb7a9cb79b31f227bbd863ddc4aec639285a03
+- https://github.com/rbasch/krb5/commit/22bbe9461e354399c8e1e8924be7596ad0520eaa
+- https://github.com/rbasch/krb5/commit/e976d70e2a682f8ba081cc8f6aaf5d6ed9123bb1
 
 The first two implement the core logic to support preserving incremental updates in the slave copy of the ulog (which allows for a slave to be promoted as a master and allow other slaves to continue sync'ing without having to do a full resync provided they aren't "more current" than the newly promoted master).
 - While replaying log events (ulog_replay), also commit the entry into the local ulog.
