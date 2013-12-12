@@ -14,3 +14,5 @@ Change notification was implemented atop the tree replication patches. When kadm
 Since notification should trickle down to downstream slaves in a tree replication model and since kadmind receives no updates on the slaves, an additional IPC was required. When kpropd applies updates, it will then attempt to connect to the local kadmind (if it is running), invoking the NULLPROC process. This will also cause kadmind to notify any slaves it has seen poll about pending updates.
 
 Once kadmind has notified a slave about pending updates, it forgets about the slave for future notifications until such time as the slave performs another iprop get_updates.
+
+https://github.com/rbasch/krb5/commit/de078a1f49a8d40ba5a5cb7fdbe22c593f30509a (slave notification)
