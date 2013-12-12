@@ -1,0 +1,16 @@
+Two key enhancements to the Kerberos 1.12 iprop native replication have been implemented:
+1. Implement tree-model replication strategy to facilitate better scale-out.
+2. Implement "notify" method to facilitate closer to real-time replication.
+
+Tree model replication was implemented by having the slave track ulog updates received by kpropd and committing them to the local ulog while performing a ulog_replay. Fixes were also required in kproplog because the circular ulog buffer may not have content at the beginning on the slaves if the log had not wrapped.
+
+kpropd was modified so an alternate "admin server" could be specified from which to poll for database updates. kadmind was modified so it could be started on slaves in a mode which only answered kpropd requests (-proponly).
+
+https://github.com/rbasch/krb5/commit/0f4b84669c345cb81e60b26372fa32bb9834c093 (ulog tracking on slaves)
+https://github.com/rbasch/krb5/commit/023602cc7934c96ab7130aa19481228958473749 (command line changes)
+
+Change notification was implemented atop the tree replication patches. When kadmind receives an update, it will notify any slave it has seen poll it with an iprop get_updates request of pending changes. The notification is performed by opening a connection to the slave kpropd on the kprop port (normally used for full resync) and sending a generic Kerberos error message. On older clients, this has no ill effect. With this patch, newer kpropd implementations will send a USR1 to the other kpropd process (the iprop fork) which resets its timer and causes an immediate re-polling for updates.
+
+Since notification should trickle down to downstream slaves in a tree replication model and since kadmind receives no updates on the slaves, an additional IPC was required. When kpropd applies updates, it will then attempt to connect to the local kadmind (if it is running), invoking the NULLPROC process. This will also cause kadmind to notify any slaves it has seen poll about pending updates.
+
+Once kadmind has notified a slave about pending updates, it forgets about the slave for future notifications until such time as the slave performs another iprop get_updates.
