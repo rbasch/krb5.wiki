@@ -1,6 +1,6 @@
 Two key enhancements to the Kerberos 1.12 iprop native replication have been implemented:
-1. Implement tree-model replication strategy to facilitate better scale-out.
-2. Implement "notify" method to facilitate closer to real-time replication.
+<br>1. Implement tree-model replication strategy to facilitate better scale-out.
+<br>2. Implement "notify" method to facilitate closer to real-time replication.
 
 Tree model replication was implemented by having the slave track ulog updates received by kpropd and committing them to the local ulog while performing a ulog_replay. Fixes were also required in kproplog because the circular ulog buffer may not have content at the beginning on the slaves if the log had not wrapped.
 
