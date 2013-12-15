@@ -2,9 +2,9 @@ Two key enhancements to the Kerberos 1.12 iprop native replication have been imp
 <br>1. Implement tree-model replication strategy to facilitate better scale-out.
 <br>2. Implement "notify" method to facilitate closer to real-time replication.
 
-Tree model replication was implemented by having the slave track ulog updates received by kpropd and committing them to the local ulog while performing a ulog_replay. Fixes were also required in kproplog because the circular ulog buffer may not have content at the beginning on the slaves if the log had not wrapped.
+Tree model replication was implemented by having the slave track ulog updates received by kpropd and committing them to the local ulog while performing ulog_replay. Fixes were required in kproplog because the circular ulog buffer may not have content at the beginning on slaves since their ulog will only begin populating since the last full resync.
 
-kpropd was modified so an alternate "admin server" could be specified from which to poll for database updates. kadmind was modified so it could be started on slaves in a mode which only answered kpropd requests (-proponly).
+''kpropd'' can now be started with an alternate "admin server" from which to poll for database updates. ''kadmind'' can be started on slaves in a mode which only answers kpropd requests (-proponly).
 
 https://github.com/rbasch/krb5/commit/0f4b84669c345cb81e60b26372fa32bb9834c093 (ulog tracking on slaves)
 https://github.com/rbasch/krb5/commit/023602cc7934c96ab7130aa19481228958473749 (command line changes)
