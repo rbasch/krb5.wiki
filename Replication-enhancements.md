@@ -17,4 +17,4 @@ Once kadmind has notified a slave about pending updates, it forgets about the sl
 
 https://github.com/rbasch/krb5/commit/de078a1f49a8d40ba5a5cb7fdbe22c593f30509a (slave notification)
 
-_Note: There is a comment in the patch suggesting it might be possible for contention to arise resulting in slaves receiving an UPDATE-BUSY response. However, after further examination, UPDATE-BUSY can never be returned by the server. As of 1.12, most/all locks have been transformed into blocking locks._
+_Note: There is a comment in the patch suggesting it might be possible for contention to arise resulting in slaves receiving an UPDATE-BUSY response. However, after further examination of the 1.12 code base, locks are blocking operations and kpropd no longer has any ability to generate an UPDATE-BUSY response._
