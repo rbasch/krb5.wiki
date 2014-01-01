@@ -11,6 +11,6 @@ https://github.com/rbasch/krb5/commit/675c02025aa24ddc37c646d1501aae28372e8b7f (
 https://github.com/rbasch/krb5/commit/916d0ce976c26786efd85676fb7eb5adfe8f4cfc (MIT version)
 https://github.com/rbasch/krb5/commit/2fe117814d468c6a642f59d8190f64386415b1c3 (fix for orig MIT patch)
 
-MIT patches targeted for 1.12.1:
+MIT patches targeted for 1.12.1:<br>
 https://github.com/krb5/krb5/commit/f37067776f9431879769f3874fdab6120ba3f155
 https://github.com/krb5/krb5/commit/30589b2a1636de9f9b68591f0e546cb0fa21989f
