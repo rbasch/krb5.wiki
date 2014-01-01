@@ -4,5 +4,7 @@ When the KDC logs AS_REQ and TGS_REQ activity, it sometimes does not populate th
 
 2. For TGS_REQ, instead of leaving the service name not populated for the logging until such time as the service name is found in the database, first set the service name to the entry in the TGS request. Upon successful lookup, the variable is set normally. Logging of the service principal in the TGS request can be useful for diagnostics and was standard behavior in older distributions.
 
-https://github.com/rbasch/krb5/commit/675c02025aa24ddc37c646d1501aae28372e8b7f (deprecated)
-https://github.com/rbasch/krb5/commit/916d0ce976c26786efd85676fb7eb5adfe8f4cfc
+https://github.com/rbasch/krb5/commit/675c02025aa24ddc37c646d1501aae28372e8b7f (original patch; deprecated)
+
+https://github.com/rbasch/krb5/commit/916d0ce976c26786efd85676fb7eb5adfe8f4cfc (MIT version)
+https://github.com/rbasch/krb5/commit/2fe117814d468c6a642f59d8190f64386415b1c3 (NULL deref fix for MIT patch)
