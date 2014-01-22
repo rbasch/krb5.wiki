@@ -8,6 +8,7 @@ _kpropd_ can now be started with an alternate "admin server" from which to poll 
 
 https://github.com/rbasch/krb5/commit/0f4b84669c345cb81e60b26372fa32bb9834c093 (ulog tracking on slaves)
 https://github.com/rbasch/krb5/commit/023602cc7934c96ab7130aa19481228958473749 (hierarchical support)
+https://github.com/rbasch/krb5/commit/a055a47f28afcb882bfd9c7ad3aa5a8a5327059e (patch - busy/lock issue)
 
 Change notification was implemented atop the tree replication patches. When kadmind receives an update, it will notify any slave it has seen poll it with an iprop get_updates request of pending changes. The notification is performed by opening a connection to the slave kpropd on the kprop port (normally used for full resync) and sending a generic Kerberos error message. On older clients, this has no ill effect. With this patch, newer kpropd implementations will send a USR1 to the other kpropd process (the iprop fork) which resets its timer and causes an immediate re-polling for updates.
 
