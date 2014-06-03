@@ -13,6 +13,6 @@ https://github.com/rbasch/krb5/commit/78811dce58b1932c4a007acc9871350e3b497a8a
 
 In May 2014, a second  issue was reported related to incomplete TGS_REQ logging, particularly when there are errors. When the ticket validation fails, including for reasons such as "Ticket expired", the client principal name is not logged. Below is a patch suggested to MIT for addressing the issue (and is based on 1.12.1):
 
-1.12.x patch to fix TGS_REQ client principal logging (not yet incorporated into any MIT release):
+1.12.x patch to fix TGS_REQ client principal logging (submitted to MIT for review):
 https://github.com/rbasch/krb5/commit/fe8223afe3acf8749a1aed62044359bbf5bc6a75
 
