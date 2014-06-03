@@ -1,4 +1,4 @@
-When the KDC logs AS_REQ and TGS_REQ activity, it sometimes does not populate the server principal and substitutes <unknown server>. However, the server principal name is often available and was formerly logged properly in older distributions (1.10 and prior); AS_REQ logging issues only exist in 1.12 whereas TGS_REQ logging issues exist in both 1.11 and 1.12.
+When the KDC logs AS_REQ and TGS_REQ activity, it sometimes does not populate the server principal and substitutes &lt;unknown server&gt;. However, the server principal name is often available and was formerly logged properly in older distributions (1.10 and prior); AS_REQ logging issues only exist in 1.12 whereas TGS_REQ logging issues exist in both 1.11 and 1.12.
 
 1. For AS_REQ, instead of parsing the client name, then searching for the client principal, then parsing the service name, and then looking up the service name, the sequence has been altered to first parse the client principal, then parse the service principal, and then proceed to finding the client and service principals in the database.
 
@@ -13,7 +13,7 @@ https://github.com/rbasch/krb5/commit/78811dce58b1932c4a007acc9871350e3b497a8a
 
 ***
 
-In May 2014, Richard Basch reported a second issue related to incomplete TGS_REQ logging. When the ticket validation fails for any reason, including "Ticket expired", the KDC will report <unknown client> even if the KDC was able to successfully decrypt and decode the TGS request.
+In May 2014, Richard Basch reported a second issue related to incomplete TGS_REQ logging. When the ticket validation fails for any reason, including "Ticket expired", the KDC will report &lt;unknown client&gt; even if the KDC was able to successfully decrypt and decode the TGS request.
 
 1.12.x patch for TGS_REQ client principal logging (submitted to MIT for review):<br>
 https://github.com/rbasch/krb5/commit/fe8223afe3acf8749a1aed62044359bbf5bc6a75
