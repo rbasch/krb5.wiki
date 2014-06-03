@@ -11,7 +11,9 @@ https://github.com/krb5/krb5/commit/30589b2a1636de9f9b68591f0e546cb0fa21989f
 Consolidated patch to fix server principal logging (included in 1.12.1):<br>
 https://github.com/rbasch/krb5/commit/78811dce58b1932c4a007acc9871350e3b497a8a
 
-In May 2014, Richard Basch reported a second issue related to incomplete TGS_REQ, particularly when there are errors (e.g. Ticket expired). When the ticket validation fails for any reason, including "Ticket expired", the client principal name is not logged, even if the KDC was able to successfully decrypt and decode the TGS request. Below is a patch suggested to MIT for addressing the issue (and is based on 1.12.1):
+***
+
+In May 2014, Richard Basch reported a second issue related to incomplete TGS_REQ logging. When the ticket validation fails for any reason, including "Ticket expired", the KDC will report <unknown client> even if the KDC was able to successfully decrypt and decode the TGS request.
 
 1.12.x patch for TGS_REQ client principal logging (submitted to MIT for review):<br>
 https://github.com/rbasch/krb5/commit/fe8223afe3acf8749a1aed62044359bbf5bc6a75
