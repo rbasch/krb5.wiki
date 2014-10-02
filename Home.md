@@ -4,3 +4,5 @@ This describes the enhancements to Kerberos performed by Richard Basch. Even tho
 
 * [1.12 Replication enhancements](https://github.com/rbasch/krb5/wiki/1.12-Replication-enhancements)
 * [1.12 KDC log fix](https://github.com/rbasch/krb5/wiki/1.12-KDC-log-fix)
+
+* [1.13 Replication enhancements](https://github.com/rbasch/krb5/wiki/1.13-Replication-enhancements)
